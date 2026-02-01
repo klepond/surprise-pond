@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise! 🎉</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Tampilan Awal */
+        #envelope { text-align: center; cursor: pointer; }
+        .gift-box { font-size: 100px; animation: shake 0.5s infinite; }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(8deg); }
+            75% { transform: rotate(-8deg); }
+        }
+
+        /* Konten Utama */
+        #mainContent {
+            display: none;
+            background: #ffc1cc;
+            padding: 30px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            width: 350px;
+            animation: zoomIn 0.8s ease;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Slideshow Foto */
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 4px solid white;
+        }
+
+        .mySlides {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .Happy__Birthday {
+            color: #c2185b;
+            font-size: 2em;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+
+        #musicBtn {
+            background-color: #c2185b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #musicBtn:hover { transform: scale(1.1); background-color: #ad1457; }
+        
+        .sub-text { color: #6d4c41; font-size: 0.8em; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div id="envelope" onclick="openGift()">
+        <div class="gift-box">🎁</div>
+        <p>Ada kejutan meriah buat kamu!</p>
+    </div>
+
+    <div id="mainContent">
+        <div class="slideshow-container">
+            <img src="pond.jpeg" class="mySlides">
+            <img src="klepond.jpeg" class="mySlides">
+            <img src="naravit.jpeg" class="mySlides">
+            <img src="pacarphuh.jpeg" class="mySlides">
+        </div>
+
+        <div style="font-size: 30px;">🎂✨🎈</div>
+        <div class="Happy__Birthday">Happy Birthday!</div>
+        <p style="color: #c2185b; font-style: italic;">"You are the brightest star!"</p>
+        
+        <button id="musicBtn" onclick="toggleMusic()">⏸️ Pause Musik</button>
+        
+        <p class="sub-text"> my love khuntee</p>
+    </div>
+
+    <audio id="myAudio" loop>
+        <source src="happy-birthday-471481.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        var slideIndex = 0;
+        var audio = document.getElementById("myAudio");
+        var btn = document.getElementById("musicBtn");
+
+        function openGift() {
+            document.getElementById('envelope').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            
+            audio.play();
+            showSlides(); // Jalankan slideshow
+            launchConfetti(); // Jalankan konfeti
+        }
+
+        // Fungsi Slideshow Otomatis
+        function showSlides() {
+            var slides = document.getElementsByClassName("mySlides");
+            for (var i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) {slideIndex = 1}    
+            slides[slideIndex-1].style.display = "block";  
+            setTimeout(showSlides, 2000); // Ganti foto setiap 2 detik
+        }
+
+        // Fungsi Konfeti (Meledak Meriah)
+        function launchConfetti() {
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                btn.innerHTML = "⏸️ Pause Musik";
+            } else {
+                audio.pause();
+                btn.innerHTML = "▶️ Putar Musik";
+            }
+        }
+    </script>
+</body>
+</html>
